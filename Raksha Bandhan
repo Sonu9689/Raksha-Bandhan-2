@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            background: linear-gradient(135deg, #1a0033, #0a001a);
+            color: white;
+        }
+        
+        /* Landing Screen */
+        #landing-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(135deg, #1a0033, #0a001a);
+            transition: opacity 1s ease-out;
+        }
+        
+        .landing-text {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 8s ease infinite;
+            padding: 0 1rem;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .reveal-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #ff00cc, #3333ff);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .reveal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(255, 0, 204, 0.8);
+        }
+        
+        .reveal-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .reveal-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #3333ff, #ff00cc);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .reveal-btn:hover::before {
+            opacity: 1;
+        }
+        
+        /* Celebration Screen */
+        #celebration-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+        
+        .title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffcc);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 5s ease infinite, pulse 2s ease infinite;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .rakhi-img {
+            max-width: 90%;
+            height: auto;
+            margin: 1rem 0;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(255, 0, 204, 0.3);
+            animation: float 3s ease-in-out infinite;
+            z-index: 10;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .greeting {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            background: rgba(26, 0, 51, 0.7);
+            position: relative;
+            z-index: 10;
+            max-width: 90%;
+        }
+        
+        .name {
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff00cc, #ffcc00);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease infinite, blink 2s ease infinite;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            width: 90%;
+            max-width: 500px;
+            margin: 1rem 0;
+            z-index: 10;
+        }
+        
+        input, textarea {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 2px solid #3333ff;
+            border-radius: 10px;
+            background: rgba(10, 0, 26, 0.8);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ff00cc;
+            box-shadow: 0 0 10px rgba(255, 0, 204, 0.5);
+        }
+        
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            width: 90%;
+            max-width: 500px;
+            margin-top: 1rem;
+            z-index: 10;
+        }
+        
+        .gift-button {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #ff6600, #ffcc00);
+            color: #1a0033;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .gift-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 102, 0, 0.6);
+        }
+        
+        .gift-button:active {
+            transform: translateY(1px);
+        }
+        
+        .gift-button::before {
+            content: '👇';
+            position: absolute;
+            right: 10px;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .share-btn {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #25D366, #128C7E);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        .share-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .share-btn::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-6.29-3.51c.174.386.512.822 1.015.822.504 0 .771-.436.543-.822-.233-.388-.513-.822-1.016-.822-.503 0-.77.434-.542.822M17.65 1.006C15.314.99 7.462.993 7.006 1.006c-.504.014-1.095.402-.95 1.58.104 1.06.703 6.482.851 7.033.149.55.397 1.33 1.14 1.544.297.087 1.62.22 1.62.22s.396.05.544.086c.148.037.297.111.347.186.05.074.05.423-.099.744-.148.321-.347.694-.347.694s-.173.273-.198.421c-.025.149.025.223.124.297.099.074.446.372.97.619.524.248.936.372.936.372l.02.005a.14.14 0 0 0 .03.006h.006c.003 0 .006-.002.008-.003l.006-.002.03-.012a.44.44 0 0 0 .08-.035s.471-.235.92-.561c.446-.322.669-.528.843-.734.173-.207.347-.173.347-.173l2.095.01c.198 0 .52-.074.62-.223.1-.148.074-.842-.074-1.654-.148-.812-.694-3.85-.842-4.19-.15-.34-.298-.285-.347-.285-.05 0-.099.01-.148.024h-.02c-.05.013-.1.025-.15.038-.396.124-1.156.396-1.33.421-.173.024-.297.037-.396-.112-.1-.15-.371-.545-.619-.932-.248-.388-.495-.81-.495-.81s-.272-.56.322-.56c.595 0 1.88.186 2.08.186.198 0 .545-.074.793-.56.248-.485.843-1.727.843-1.727s.149-.347.074-.644c-.075-.298-.347-.397-.644-.422'/%3E%3C/svg%3E");
+            background-size: contain;
+            margin-right: 10px;
+        }
+        
+        /* Celebration Effects */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.7;
+            animation: confettiFall 5s linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: flowerFall linear infinite;
+            z-index: 2;
+        }
+        
+        @keyframes flowerFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            animation: balloonFloat linear infinite;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        
+        @keyframes balloonFloat {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) translateX(20px);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .landing-text {
+                font-size: 1.8rem;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .greeting {
+                font-size: 1.2rem;
+            }
+            
+            input, textarea {
+                font-size: 0.9rem;
+            }
+            
+            .gift-button, .share-btn {
+                font-size: 1rem;
+                padding: 0.8rem;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .rakhi-img {
+                max-height: 30vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Screen -->
+    <div id="landing-screen">
+        <div class="landing-text">Special Raksha Bandhan message waiting for you</div>
+        <button class="reveal-btn" id="reveal-btn">Click to Reveal</button>
+    </div>
+    
+    <!-- Celebration Screen -->
+    <div id="celebration-screen">
+        <h1 class="title">Happy Raksha Bandhan</h1>
+        <img src="rakhi.gif" alt="Rakhi" class="rakhi-img">
+        <div class="greeting">
+            <span class="name" id="display-name">Someone</span> ki taraf se: 
+            <span id="display-message">aapko Raksha Bandhan ki bahut bahut badhai</span>
+        </div>
+        
+        <div class="input-container">
+            <input type="text" id="name-input" placeholder="Enter your name">
+            <textarea id="message-input" rows="3" placeholder="Type your message"></textarea>
+        </div>
+        
+        <div class="button-container">
+            <!-- 🔥🔥 PASTE YOUR AMAZON AFFILIATE LINK BELOW 🔥🔥 -->
+            <a href="https://www.profitableratecpm.com/kyss3k0fs?key=7a8ae109c2146946dbcb464067d38448" target="_blank" class="gift-button">🎁 Special Rakhi Gifts 🎁</a>
+            <button class="share-btn" id="share-btn">Share via WhatsApp</button>
+        </div>
+    </div>
+    
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="rakhi.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // DOM Elements
+        const landingScreen = document.getElementById('landing-screen');
+        const celebrationScreen = document.getElementById('celebration-screen');
+        const revealBtn = document.getElementById('reveal-btn');
+        const bgMusic = document.getElementById('bg-music');
+        const nameInput = document.getElementById('name-input');
+        const messageInput = document.getElementById('message-input');
+        const displayName = document.getElementById('display-name');
+        const displayMessage = document.getElementById('display-message');
+        const shareBtn = document.getElementById('share-btn');
+        
+        // URL Parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const nameParam = urlParams.get('name');
+        const msgParam = urlParams.get('msg');
+        
+        // Initialize with URL parameters or defaults
+        if (nameParam) {
+            nameInput.value = nameParam;
+            displayName.textContent = nameParam;
+        }
+        
+        if (msgParam) {
+            messageInput.value = msgParam;
+            displayMessage.textContent = msgParam;
+        }
+        
+        // Event Listeners
+        revealBtn.addEventListener('click', startCelebration);
+        nameInput.addEventListener('input', updateName);
+        messageInput.addEventListener('input', updateMessage);
+        shareBtn.addEventListener('click', shareOnWhatsApp);
+        
+        // Functions
+        function startCelebration() {
+            // Play music
+            bgMusic.play().catch(e => console.log("Auto-play prevented:", e));
+            
+            // Fade out landing screen
+            landingScreen.style.opacity = '0';
+            
+            // After fade out, show celebration screen
+            setTimeout(() => {
+                landingScreen.style.display = 'none';
+                celebrationScreen.style.display = 'flex';
+                
+                // Fade in celebration screen
+                setTimeout(() => {
+                    celebrationScreen.style.opacity = '1';
+                    
+                    // Start celebration effects
+                    createConfetti();
+                    createFlowers();
+                    createBalloons();
+                    
+                    // Music reactive effects
+                    setupAudioAnalyser();
+                }, 100);
+            }, 1000);
+        }
+        
+        function updateName() {
+            displayName.textContent = nameInput.value || 'Someone';
+        }
+        
+        function updateMessage() {
+            displayMessage.textContent = messageInput.value || 'aapko Raksha Bandhan ki bahut bahut badhai';
+        }
+        
+        function shareOnWhatsApp() {
+            const name = nameInput.value || 'Someone';
+            const message = messageInput.value || 'aapko Raksha Bandhan ki bahut bahut badhai';
+            const encodedMessage = encodeURIComponent(`${name} ki taraf se: ${message}`);
+            const currentUrl = window.location.href.split('?')[0];
+            const shareUrl = `${currentUrl}?name=${encodeURIComponent(name)}&msg=${encodeURIComponent(message)}`;
+            const whatsappUrl = `https://wa.me/?text=${encodedMessage}%0A%0A${encodeURIComponent(shareUrl)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+        
+        // Celebration Effects
+        function createConfetti() {
+            const colors = ['#ff00cc', '#3333ff', '#00ffcc', '#ffcc00', '#ff6600'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    
+                    // Random properties
+                    const size = Math.random() * 10 + 5;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const left = Math.random() * 100;
+                    const animationDuration = Math.random() * 3 + 2;
+                    const delay = Math.random() * 5;
+                    
+                    // Apply properties
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    confetti.style.backgroundColor = color;
+                    confetti.style.left = `${left}vw`;
+                    confetti.style.animationDuration = `${animationDuration}s`;
+                    confetti.style.animationDelay = `${delay}s`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, animationDuration * 1000);
+                }, i * 100);
+            }
+        }
+        
+        function createFlowers() {
+            const flowers = ['🌺', '💐', '🥀', '🌹', '🌸', '🌼', '🌻', '🌟', '🌈'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.className = 'flower';
+                    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                    
+                    // Random properties
+                    const left = Math.random() * 100;
+                    const animationDuration = Math.random() * 10 + 5;
+                    const delay = Math.random() * 10;
+                    const sway = Math.random() * 50 - 25;
+                    
+                    // Apply properties
+                    flower.style.left = `${left}vw`;
+                    flower.style.animationDuration = `${animationDuration}s`;
+                    flower.style.animationDelay = `${delay}s`;
+                    flower.style.animationName = `flowerFall${i}`;
+                    
+                    // Create unique animation for sway effect
+                    const style = document.createElement('style');
+                    style.innerHTML = `
+                        @keyframes flowerFall${i} {
+                            0% {
+                                transform: translateY(-100px) translateX(0) rotate(0deg);
+                                opacity: 1;
+                            }
+                            100% {
+                                transform: translateY(100vh) translateX(${sway}px) rotate(360deg);
+                                opacity: 0;
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    document.body.appendChild(flower);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        flower.remove();
+                        style.remove();
+                    }, (animationDuration + delay) * 1000);
+                }, i * 300);
+            }
+        }
+        
+        function createBalloons() {
+            const colors = ['#ff00cc', '#3333ff', '#00ffcc', '#ffcc00', '#ff6600'];
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    
+                    // Random properties
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const left = Math.random() * 100;
+                    const width = Math.random() * 30 + 20;
+                    const height = width * 1.25;
+                    const animationDuration = Math.random() * 15 + 10;
+                    const delay = Math.random() * 10;
+                    
+                    // Apply properties
+                    balloon.style.backgroundColor = color;
+                    balloon.style.left = `${left}vw`;
+                    balloon.style.width = `${width}px`;
+                    balloon.style.height = `${height}px`;
+                    balloon.style.animationDuration = `${animationDuration}s`;
+                    balloon.style.animationDelay = `${delay}s`;
+                    
+                    // Create string/tie for balloon
+                    const tie = document.createElement('div');
+                    tie.style.position = 'absolute';
+                    tie.style.bottom = '-10px';
+                    tie.style.left = '50%';
+                    tie.style.width = '2px';
+                    tie.style.height = '15px';
+                    tie.style.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+                    tie.style.transform = 'translateX(-50%)';
+                    
+                    balloon.appendChild(tie);
+                    document.body.appendChild(balloon);
+                    
+                    // Flicker effect
+                    setInterval(() => {
+                        balloon.style.opacity = Math.random() > 0.2 ? '0.7' : '0.4';
+                    }, 1000 + Math.random() * 2000);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        balloon.remove();
+                    }, (animationDuration + delay) * 1000);
+                }, i * 500);
+            }
+        }
+        
+        // Audio Analysis for Music Reactive Effects
+        function setupAudioAnalyser() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const analyser = audioContext.createAnalyser();
+            const source = audioContext.createMediaElementSource(bgMusic);
+            
+            source.connect(analyser);
+            analyser.connect(audioContext.destination);
+            analyser.fftSize = 64;
+            
+            const bufferLength = analyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+            
+            function analyzeAudio() {
+                analyser.getByteFrequencyData(dataArray);
+                
+                // Use the audio data to adjust effects
+                const bass = dataArray[0] / 255;
+                const mid = dataArray[5] / 255;
+                const high = dataArray[10] / 255;
+                
+                // Adjust confetti intensity
+                const confettiIntensity = Math.floor(bass * 5);
+                if (confettiIntensity > 0 && Math.random() > 0.7) {
+                    createConfettiBurst(bass);
+                }
+                
+                // Adjust balloon flicker
+                if (high > 0.7) {
+                    const balloons = document.querySelectorAll('.balloon');
+                    balloons.forEach(balloon => {
+                        balloon.style.opacity = '0.9';
+                        setTimeout(() => {
+                            balloon.style.opacity = '0.7';
+                        }, 100);
+                    });
+                }
+                
+                requestAnimationFrame(analyzeAudio);
+            }
+            
+            analyzeAudio();
+        }
+        
+        function createConfettiBurst(intensity) {
+            const colors = ['#ff00cc', '#3333ff', '#00ffcc', '#ffcc00', '#ff6600'];
+            const count = Math.floor(intensity * 20) + 5;
+            
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random properties
+                const size = Math.random() * 10 + 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = 50 + (Math.random() * 40 - 20);
+                const animationDuration = Math.random() * 1 + 0.5;
+                
+                // Apply properties
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.backgroundColor = color;
+                confetti.style.left = `${left}vw`;
+                confetti.style.bottom = '50%';
+                confetti.style.animationDuration = `${animationDuration}s`;
+                confetti.style.animationName = 'confettiBurst';
+                
+                // Create burst animation
+                const style = document.createElement('style');
+                style.innerHTML = `
+                    @keyframes confettiBurst {
+                        0% {
+                            transform: translateY(0) translateX(0) rotate(0deg);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(${Math.random() * -100 - 50}px) 
+                                       translateX(${Math.random() * 100 - 50}px) 
+                                       rotate(${Math.random() * 360}deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                document.body.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    confetti.remove();
+                    style.remove();
+                }, animationDuration * 1000);
+            }
+        }
+        
+        // Initialize with URL parameters if they exist
+        if (nameParam || msgParam) {
+            startCelebration();
+        }
+    </script>
+</body>
+</html>
